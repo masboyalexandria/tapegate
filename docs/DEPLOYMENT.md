@@ -75,9 +75,8 @@ Last updated: **28 Nov 2026 ~17:05 WITA**.
 - `app/app.js` now has a testnet anchor section: reads `owner()`,
   `tapeoutFactory()`, `attestationCount()` from the anchor via
   `https://testrpc.xlayer.tech` and shows the live state + explorer link
-  (`app/index.html` `#anchor` section). `ANCHOR_TESTNET` is still the zero
-  address (placeholder) until the real deploy — the UI honestly says
-  "not deployed yet" until then.
+  (`app/index.html` `#anchor` section). `ANCHOR_TESTNET` is now the live
+  anchor `0x1F0a5b061A9efFF3d27bCEfCe16E5F890b73f6A9` (filled on deploy).
 - `app.js` syntax checked (`node --check`); JS gate simulator re-verified
   exhaustive **16/16** against the truth table.
 - Circuit tests re-run 28 Nov: Python `test_release_gate.py` + `netlist.py`
@@ -109,3 +108,17 @@ Last updated: **28 Nov 2026 ~17:05 WITA**.
 - Verified on-chain: owner=0x723C179BF1359e484ACf6E624837673cBa37F247, tapeoutFactory=0x1f09DAeFA827f02CBb40967cc91b259763760761, attestationCount=0
 - Explorer: https://www.oklink.com/xlayer-test/address/0x1F0a5b061A9efFF3d27bCEfCe16E5F890b73f6A9
 - Tx explorer: https://www.oklink.com/xlayer-test/tx/0xe34403cb1c4635a34338b6edbdee5e4ecce942c59e7b4bea5e9e729acaedc1cd
+
+## Attestation #0 — 2026-11-28 ~17:07 WITA (testnet, first real attestation)
+
+- `attest(dealId, inputsHash, release=true)` tx:
+  `0x3b9eaab162fa8bb29ac0590344cae862189176abf9b5e4e2d57eb289b4f7d758`
+  (block 47397381, status 1)
+- dealId: `0x784fb737aa34b43d68cbb30b418cbc38ce8f303fee6e00e5bc9372ccfebc18b1`
+  (keccak256 of "tape-gate-demo-1")
+- inputsHash: `0x2d69b7457224eae45c48c00a28351a0c6d23bc026dde9f459414d1a998d55f68`
+  (keccak256 of byte `0x01010001` = inputs delivery=1, deadline=1, dispute=0, within=1)
+- release: `true`; reporter: `0x723C179BF1359e484ACf6E624837673cBa37F247`
+- `attestationCount()` → 1; `attestations(0)` reads back the exact same
+  dealId, inputsHash, release=true, timestamp and reporter.
+- Tx explorer: https://www.oklink.com/xlayer-test/tx/0x3b9eaab162fa8bb29ac0590344cae862189176abf9b5e4e2d57eb289b4f7d758

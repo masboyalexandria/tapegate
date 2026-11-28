@@ -182,7 +182,10 @@ Di `~/workspace/okx-xlayer/`:
       `0xe34403cb1c4635a34338b6edbdee5e4ecce942c59e7b4bea5e9e729acaedc1cd`
       (block 47397343), owner + tapeoutFactory verified on-chain,
       `ANCHOR_TESTNET` filled in `app/app.js`, verifier wired live.
-      Deploy cost ~0.000008 OKB. Record appended in `docs/DEPLOYMENT.md`.
+      Deploy cost ~0.000008 OKB. **Attestation #0 recorded 28 Nov ~17:07
+      WITA: tx `0x3b9eaab162fa8bb29ac0590344cae862189176abf9b5e4e2d57eb289b4f7d758`
+      (block 47397381), attestationCount now 1, read back via
+      `attestations(0)` (release=true).** Record appended in `docs/DEPLOYMENT.md`.
 - [x] Uang dibelanjakan: **0** · Gas dipakai: **0** (dry run lokal saja)
 
 ## 7. Milestone menuju 7 Des 2026

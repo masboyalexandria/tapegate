@@ -1,43 +1,109 @@
-# Submission draft — DO NOT SUBMIT without explicit approval (see PROGRESS.md)
+# TapeGate — Submission text (FINAL, M4 done 28 Nov 2026 ~17:15 WITA)
 
-Submit via the official submission form linked from
-https://web3.okx.com/xlayer/build-x-series before **7 Dec 2026, 23:59 UTC**
-(deadline marked provisional on the official page).
+**Status:** package complete. Repo public, demo video rendered and verified,
+attestation #0 recorded live on testnet. **NOT yet submitted** — the Google
+Form is submitted by the parent (browser step) after the owner approves.
+Deadline: **7 Dec 2026 23:59 UTC (provisional)**.
 
-## Fields to prepare
+## Short description (use as the form's short/project-summary field)
 
-- **Project name:** TapeGate — Verifiable Release Gate for P2P Escrow
-- **Builder:** masboyalexandria (solo)
-- **Product/service:** A TapeOut circuit on X Layer that computes an escrow
-  release decision from 4 verifiable inputs, plus a free web verifier that
-  re-runs the circuit (on-chain reads are free) and an anchor contract that
-  logs verification hashes for later audit.
-- **Target users:** P2P traders, freelancers and their clients, small
-  marketplaces / OTC desks on X Layer.
-- **How to reach them:** open-source release, X Layer + TapeOut community
-  channels (official Telegram), integration outreach to ecosystem apps.
-- **Revenue model:** free verification; Pro per-deal attestation (~0.5 USDT)
-  and marketplace API subscription. Users pay for anchoring/audit trail and
-  integration, never for checking a result.
-- **Why users pay & stay:** the release rule becomes neutral infrastructure —
-  neither counterparty nor platform can quietly change it; every decision is
-  re-checkable forever from on-chain data.
-- **TapeOut usage:** (a) live reads of the TapeOut factory/processors on
-  X Layer mainnet (chain 196); (b) own 7-NAND-gate circuit taped out on an
-  existing processor — **processor address + circuit ID: TBD after Milestone 3
-  (funding-gated, not yet done)**; (c) static verifier app, DeWEB/TapeKit
-  hosting as stretch goal.
-- **Access link:** TBD (public repo + hosted static app; optional tape:// name)
-- **Demo video:** ≤3 min, script in `docs/DEMO_SCRIPT.md`.
-- **New development during the event:** the entire project (started 18 Nov 2026).
-- **Recipient wallet (only if asked / if winning):**
-  `0xdcd738BCe2c3047D723527B98455AB731E5B7CA7` (self-custodial, X Layer / EVM).
+> TapeGate turns P2P/freelance escrow release into a checkable rule: a
+> 7-NAND-gate TapeOut circuit (release = delivery AND deadline AND NOT
+> dispute AND amount-within-limit), exhaustively tested 16/16, with a web
+> verifier that reads live TapeOut factory data on X Layer mainnet and an
+> attestation anchor live on X Layer testnet.
 
-## Honesty notes for the final submit
+(≈330 characters.)
 
-- If Milestone 3 (mainnet tape-out) has not happened by submission day, submit
-  under the "uses TapeOut on-chain data on X Layer + developer tool" basis,
-  which the rules expressly allow, and describe the circuit as designed,
-  simulated and testnet-anchored — never claim a mainnet circuit ID that
-  does not exist (fabricated functionality is a disqualification ground,
-  Terms §10).
+## Long description (use as the form's description/details field)
+
+**What it is.** TapeGate is a verifiable release gate for P2P trades and
+freelance escrow on X Layer. Today, the moment escrow money is released is
+decided by opaque platform logic or one party's word, and disputes run on
+screenshots and support tickets. TapeGate turns the agreed release rule into
+logic anyone can re-run and verify: a TapeOut circuit that outputs RELEASE
+only when delivery is confirmed AND the deadline has passed AND no dispute
+is open AND the amount is within the agreed limit.
+
+**The circuit.** `circuits/release_gate.v` — 4 inputs, 1 output, synthesized
+to **7 NAND gates** (`circuits/netlist.py` exports the netlist JSON).
+Verified exhaustively: **all 16 input combinations pass** (Python
+`test_release_gate.py`, re-run 28 Nov 2026) and the web verifier's JS
+simulator matches the same truth table 16/16. Keeping the circuit tiny keeps
+any future mainnet tape-out cost at the minimum.
+
+**TapeOut on-chain data, used live today.** The web verifier reads the
+canonical TapeOut factory `0x1f09daefa827f02cbb40967cc91b259763760761` on X
+Layer mainnet (chain 196) — `cpuCount()` returned **456 processors** when
+read live on 28 Nov 2026 (was 426 on 18 Nov). Interfaces and computation
+outside the circuit are explicitly allowed by the official FAQ, and this is
+the path TapeGate uses while the mainnet tape-out is pending.
+
+**Attestation anchor — live on X Layer testnet (chain 1952).**
+`TapeGateAnchor` holds no funds by design; it only logs a hash of every
+verification run so any release decision can be audited later.
+
+- Anchor: `0x1F0a5b061A9efFF3d27bCEfCe16E5F890b73f6A9`
+- Deploy tx: `0xe34403cb1c4635a34338b6edbdee5e4ecce942c59e7b4bea5e9e729acaedc1cd`
+  (block 47397343, 28 Nov 2026; deploy cost ~0.000008 OKB from the faucet)
+- owner: `0x723C179BF1359e484ACf6E624837673cBa37F247`
+- tapeoutFactory: `0x1f09DAeFA827f02CBb40967cc91b259763760761`
+- **Attestation #0 recorded 28 Nov 2026** (tx
+  `0x3b9eaab162fa8bb29ac0590344cae862189176abf9b5e4e2d57eb289b4f7d758`,
+  block 47397381): `attest(dealId=0x784fb737…c18b1,
+  inputsHash=0x2d69b745…55f68, release=true)`; `attestationCount()` is now 1
+  and `attestations(0)` reads back the exact same values.
+- Explorer:
+  https://www.oklink.com/xlayer-test/address/0x1F0a5b061A9efFF3d27bCEfCe16E5F890b73f6A9
+
+**The web verifier.** `app/` — static site, no build step (DeWEB-ready):
+live TapeOut factory read (mainnet), gate simulator (toggle the 4 inputs;
+release flips only when all four conditions hold), and a live anchor section
+(owner / factory / attestationCount + explorer link). The simulator mirrors
+the 7-NAND-gate circuit exactly; once the circuit is taped out on mainnet,
+the page will also execute it on-chain and compare both results.
+
+**Who uses it and why they pay.** Users: P2P traders, freelancers and their
+clients, and small marketplaces — reached via the open-source verifier and
+the X Layer / TapeOut community. Verification is free forever (reading a
+circuit costs nothing). Revenue: Pro attestation ~0.5 USDT per deal
+(anchored attestation + audit trail) and a marketplace API subscription for
+release checks. Nobody pays to check a result — that is the trust pitch.
+
+**Honest status (please read).** The circuit is designed, simulated and
+exhaustively tested; the anchor is live on X Layer **testnet** with one real
+attestation recorded; the verifier reads live mainnet TapeOut data. **The
+circuit has NOT been taped out on X Layer mainnet yet** — mainnet tape-out
+(M3) needs ~0.01–0.02 real OKB and the owner's approval, and is a separate
+milestone. Nothing in this submission claims a mainnet deployment, a mainnet
+circuit ID, or a mainnet processor address.
+
+## Links
+
+- Public repo: https://github.com/masboyalexandria/tapegate
+  (commit `4a3c9feaf222630c3a8fd3c9dbee7b070f4906a4`, branch `main`, MIT)
+- Demo video (silent, 2:16, 1280×720): local file
+  `~/workspace/okx-xlayer/video/tapegate-demo.mp4` — **YouTube link to be
+  added here after the parent uploads it** (do not submit with a dead link)
+- Testnet anchor explorer:
+  https://www.oklink.com/xlayer-test/address/0x1F0a5b061A9efFF3d27bCEfCe16E5F890b73f6A9
+- Attestation #0 tx:
+  https://www.oklink.com/xlayer-test/tx/0x3b9eaab162fa8bb29ac0590344cae862189176abf9b5e4e2d57eb289b4f7d758
+
+## Contact / payout
+
+- Builder: masboyalexandria (GitHub), solo
+- Telegram: @ramone_01 · Discord: cryptoramone24
+- Prize/recipient wallet (self-custodial, owner's collection wallet):
+  `0xdcd738BCe2c3047D723527B98455AB731E5B7CA7`
+- No upfront KYC was required to build/submit; identity checks only if
+  selected as a winner (per the official page).
+
+## Pre-submit checklist (parent, before pressing Submit on the form)
+
+- [ ] YouTube link pasted into this file and into the form (video uploaded,
+      unlisted or public, ≤3 min — the mp4 is 2:16)
+- [ ] Form fields filled per `docs/FORM_MAPPING.md`
+- [ ] Mainnet tape-out is NOT claimed anywhere in the form answers
+- [ ] Owner (Mas) approved the final text — blanket approval for the
+      fallback submission exists; show him the short + long text once
