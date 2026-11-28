@@ -102,7 +102,14 @@ circuit ID, or a mainnet processor address.
 
 - [x] YouTube link pasted into this file and into the form (video uploaded,
       unlisted, ≤3 min — the mp4 is 2:16; https://youtu.be/9qVzP7ejQrs)
-- [ ] Form fields filled per `docs/FORM_MAPPING.md`
-- [ ] Mainnet tape-out is NOT claimed anywhere in the form answers
-- [ ] Owner (Mas) approved the final text — blanket approval for the
+- [x] Form fields filled per `docs/FORM_MAPPING.md`
+- [x] Mainnet tape-out is NOT claimed anywhere in the form answers
+- [x] Owner (Mas) approved the final text — blanket approval for the
       fallback submission exists; show him the short + long text once
+
+## ✅ SUBMITTED 28 Nov 2026 ~17:40 WITA
+
+Google Form "OKX X Layer TapeOut Accelerate: Tapeout Registration"
+(https://forms.gle/EoDNbxQ65dev1wFd9) — confirmation page:
+"Jawaban Anda telah direkam." Full Name: Reisya Nur Huda. All 13 fields
+as mapped in `docs/FORM_MAPPING.md`; website field left blank (optional).
