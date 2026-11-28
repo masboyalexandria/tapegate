@@ -1,41 +1,31 @@
 # OKX X Layer TapeGate — Google Form mapping (M4, 28 Nov 2026)
 
-## ⚠️ Form URL: NOT extracted — live browser step required (parent)
+## ✅ Form URL — FOUND via live browser, 28 Nov 17:33 WITA
 
-The official submission form could **not** be extracted from any text
-source. What was tried on 28 Nov 2026:
+- Short link from the Build X page: **https://forms.gle/EoDNbxQ65dev1wFd9**
+- Form (opened, NOT filled, NOT submitted): **"OKX X Layer TapeOut Accelerate: Tapeout Registration"** — https://docs.google.com/forms/d/e/1FAIpQLScyVnDmyzxRyBxszLUWbwV5kVbpmZJ3JS6oyOxqjALRvhR1kg/viewform
+- ⚠️ **Deadline conflict:** the OKX page says 8 Dec 2026; the form intro says **"before December 7, 11:59PM UTC"**. Use the EARLIER date: **submit by 7 Dec 2026 23:59 UTC**.
+- Signed-in account shown on the form: masboyalexandria@gmail.com.
 
-- Official Build X page https://web3.okx.com/xlayer/build-x-series — fetched
-  live; its text strips the form link (the page is JS-rendered, the link
-  only appears after clicking).
-- Web searches for the form (`OKX X Layer TapeGate submission form`,
-  `docs.google.com/forms + TapeOut`, `forms.gle + X Layer`) returned only
-  unrelated forms or aggregators pointing back to the Build X page.
-- The lnkd.in/e2z3FFr7 "apply" link just redirects to the Build X page.
-- hack123's listing says "Open 'X post' on this page to register" — the
-  form link is most likely in an X post from X Layer / TapeOut, or behind a
-  button on the Build X page.
+## Actual form fields (13, in order — verified live 28 Nov)
 
-**Parent browser step (do this, then record the URL + exact fields here):**
+| # | Field (as labeled) | Value to enter |
+|---|---|---|
+| 1 | Full Name 全名 * | **NEEDS MAS — his real name (not known to Maya; do not guess)** |
+| 2 | Nationality 国籍 * | Indonesia |
+| 3 | Project name 项目名字 * | TapeGate |
+| 4 | Project logo (256x256, ≤10MB) * | `tapegate-logo-256.png` (256×256 PNG, 22 KB, amber NAND-gate logo) |
+| 5 | Telegram handle * | @ramone_01 |
+| 6 | Project X Account * | @cryptoramone02 |
+| 7 | Team contact email * | masboyalexandria@gmail.com |
+| 8 | How many people in your team? (max 4) * | 1 |
+| 9 | Team background * | Solo builder (masboyalexandria). Builds on-chain payment/escrow tooling: SetPay (Reactive buildathon), TavernPay (Gno), MandatePay (HSK), AgentPay (Aevum). TapeGate is the newest: escrow release as a verifiable NAND circuit. |
+| 10 | Elevator pitch * | Short description from `docs/SUBMISSION_DRAFT.md` (≈330 chars): TapeGate turns a P2P/freelance escrow release decision into a 7-gate NAND TapeOut circuit anyone can re-run for free, with every verification anchored on-chain — neither counterparty nor platform can quietly change the release rule. |
+| 11 | Link to Github repo * | https://github.com/masboyalexandria/tapegate |
+| 12 | Link to Demo Video (max 3 min) * | https://youtu.be/9qVzP7ejQrs (unlisted, silent, 2:16, 1280×720, verified live 28 Nov) |
+| 13 | Link to project website (optional) | Leave blank (verifier is a local app in the repo, not hosted) |
 
-1. Open https://web3.okx.com/xlayer/build-x-series in the live browser.
-2. Find the TapeGate / TapeOut Accelerate submission entry (button or link —
-   likely "Submit", "Apply" or "Submit your project").
-3. Click it. If it opens a Google Form, copy the form URL verbatim and paste
-   it into the "Form URL" line below. If it opens an X post, open that post
-   and follow its form link the same way.
-4. Read every field on the form (including any "required" marks and any
-   character limits) and update the mapping table below to match the form's
-   actual fields — the table below is derived from the official page text
-   and is the best available prediction, not the form itself.
-5. Fill the form from `docs/SUBMISSION_DRAFT.md` (short + long description)
-   and this mapping. Do NOT submit until the YouTube link is pasted in and
-   Mas has approved the final text (see the checklist in
-   `docs/SUBMISSION_DRAFT.md`).
-
-**Form URL:** _to be filled by the parent after the browser step above_
-
-## Expected fields (derived from the official Build X page text)
+## Extra facts for free-text answers (from the official Build X page)
 
 The page states a submission must include: project name and description
 (product/service, target users, how to reach them, revenue model, why users
@@ -47,16 +37,14 @@ relevant addresses/links; contact info; recipient wallet (winners only).
 |---|---|
 | Project name | TapeGate — Verifiable Release Gate for P2P Escrow |
 | Short description / summary | Short description from `docs/SUBMISSION_DRAFT.md` (≈330 chars) |
-| Long description / details | Long description from `docs/SUBMISSION_DRAFT.md` |
+| Long description / details | Long description from `docs/SUBMISSION_DRAFT.md` (use in the pitch/background fields as needed) |
 | Product / service | TapeOut circuit computing an escrow release decision from 4 verifiable inputs, + free web verifier re-running the circuit + anchor contract logging verification hashes for audit |
 | Target users | P2P traders, freelancers and their clients, small marketplaces / OTC desks on X Layer |
 | How to reach them | Open-source release; X Layer + TapeOut community channels; integration outreach to ecosystem apps |
 | Revenue model | Free verification; Pro per-deal attestation (~0.5 USDT) + marketplace API subscription. Users pay for anchoring/audit trail and integration, never for checking a result |
 | Why users pay & stay | The release rule becomes neutral infrastructure — neither counterparty nor platform can quietly change it; every decision is re-checkable forever from on-chain data |
-| Processor contract address + circuit ID | **NONE — state honestly:** "Circuit not yet taped out on mainnet (M3 pending, needs ~0.01–0.02 real OKB + owner approval). Testnet anchor instead: 0x1F0a5b061A9efFF3d27bCEfCe16E5F890b73f6A9 (chain 1952), attestationCount 1." Do NOT invent a circuit ID |
+| Processor contract address + circuit ID | **NONE — state honestly if asked:** "Circuit not yet taped out on mainnet (M3 pending, needs ~0.01–0.02 real OKB + owner approval). Testnet anchor instead: 0x1F0a5b061A9efFF3d27bCEfCe16E5F890b73f6A9 (chain 1952), attestationCount 1." Do NOT invent a circuit ID |
 | TapeOut features used | (a) Live reads of the TapeOut factory/processors on X Layer mainnet (chain 196) — cpuCount() = 456, read live 28 Nov 2026; (b) own 7-NAND-gate circuit, designed + simulated + exhaustively tested 16/16, netlist exported; (c) attestation anchor contract on testnet logging verification hashes |
-| Access link / repo | https://github.com/masboyalexandria/tapegate |
-| Demo video link | **YouTube link — paste only after the parent uploads the mp4** (local file: `~/workspace/okx-xlayer/video/tapegate-demo.mp4`, silent, 2:16, 1280×720) |
 | Relevant addresses / links | Testnet anchor: https://www.oklink.com/xlayer-test/address/0x1F0a5b061A9efFF3d27bCEfCe16E5F890b73f6A9 — Attestation #0 tx: https://www.oklink.com/xlayer-test/tx/0x3b9eaab162fa8bb29ac0590344cae862189176abf9b5e4e2d57eb289b4f7d758 — Mainnet factory: 0x1f09daefa827f02cbb40967cc91b259763760761 |
 | Contact info | GitHub masboyalexandria · Telegram @ramone_01 · Discord cryptoramone24 |
 | Recipient wallet (winners only) | 0xdcd738BCe2c3047D723527B98455AB731E5B7CA7 (owner's self-custodial collection wallet) |

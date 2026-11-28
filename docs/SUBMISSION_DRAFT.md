@@ -81,10 +81,9 @@ circuit ID, or a mainnet processor address.
 ## Links
 
 - Public repo: https://github.com/masboyalexandria/tapegate
-  (commit `4a3c9feaf222630c3a8fd3c9dbee7b070f4906a4`, branch `main`, MIT)
-- Demo video (silent, 2:16, 1280×720): local file
-  `~/workspace/okx-xlayer/video/tapegate-demo.mp4` — **YouTube link to be
-  added here after the parent uploads it** (do not submit with a dead link)
+  (commit `3fe51b7acb3709496d31d9711bd30a9c8b21a6a7`, branch `main`, MIT)
+- Demo video (silent, 2:16, 1280×720): https://youtu.be/9qVzP7ejQrs
+  (unlisted, uploaded 28 Nov 17:33 WITA, verified live on YouTube)
 - Testnet anchor explorer:
   https://www.oklink.com/xlayer-test/address/0x1F0a5b061A9efFF3d27bCEfCe16E5F890b73f6A9
 - Attestation #0 tx:
@@ -101,8 +100,8 @@ circuit ID, or a mainnet processor address.
 
 ## Pre-submit checklist (parent, before pressing Submit on the form)
 
-- [ ] YouTube link pasted into this file and into the form (video uploaded,
-      unlisted or public, ≤3 min — the mp4 is 2:16)
+- [x] YouTube link pasted into this file and into the form (video uploaded,
+      unlisted, ≤3 min — the mp4 is 2:16; https://youtu.be/9qVzP7ejQrs)
 - [ ] Form fields filled per `docs/FORM_MAPPING.md`
 - [ ] Mainnet tape-out is NOT claimed anywhere in the form answers
 - [ ] Owner (Mas) approved the final text — blanket approval for the

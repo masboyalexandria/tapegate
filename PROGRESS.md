@@ -195,8 +195,8 @@ Di `~/workspace/okx-xlayer/`:
 | M1 | 18–22 Nov | Scaffold + circuit + simulator + app baca-live | ✅ selesai 18 Nov (inti) |
 | M2 | 23–29 Nov | Kompilasi `TapeGateAnchor`, deploy ke **X Layer testnet (1952)** pakai OKB faucet gratis; uji end-to-end | **✅ DONE 28 Nov ~16:56: anchor `0x1F0a5b061A9efFF3d27bCEfCe16E5F890b73f6A9`, tx `0xe34403cb…dc1cd` (block 47397343); owner + factory verified on-chain; verifier wired live.** |
 | M3 | 30 Nov–3 Des | **Tape-out circuit di mainnet** pada processor yang sudah ada (estimasi total ≈0,01–0,02 OKB: transistor 7 gate + fee + gas) → dapat processor address + circuit ID untuk submisi | **STOP — butuh persetujuan Mas + preview transaksi + wallet operasional ber-OKB. Jangan jalan otomatis.** |
-| M4 | 4–6 Des | Rekam demo ≤3 menit, buat repo GitHub publik (masboyalexandria), finalisasi teks submisi | Persetujuan teks final |
-| M5 | 7 Des ≤23:59 UTC | Submit via formulir resmi | **Hanya setelah laporan + persetujuan eksplisit. Jangan submit diam-diam.** |
+| M4 | 4–6 Des | Rekam demo ≤3 menit, buat repo GitHub publik (masboyalexandria), finalisasi teks submisi | **✅ DONE 28 Nov ~17:33: repo publik https://github.com/masboyalexandria/tapegate (commit 3fe51b7), video silent 2:16 https://youtu.be/9qVzP7ejQrs (unlisted, verified live), logo 256×256 `tapegate-logo-256.png`, form resmi ditemukan https://forms.gle/EoDNbxQ65dev1wFd9 (13 fields, terpetakan di docs/FORM_MAPPING.md). Tersisa: nama lengkap Mas + persetujuan teks final.** |
+| M5 | 7 Des ≤23:59 UTC | Submit via formulir resmi | **Hanya setelah laporan + persetujuan eksplisit. Jangan submit diam-diam.** ⚠️ Deadline konflik: halaman OKX bilang 8 Des, form bilang 7 Des 23:59 UTC — pakai 7 Des. |
 
 Jalur cadangan bila M3 tidak disetujui: tetap submit berbasis "developer tool
 yang memakai data on-chain TapeOut di X Layer + circuit terdesain/teruji +
@@ -205,8 +205,7 @@ anchor testnet", dengan deskripsi jujur (lihat catatan kejujuran di
 
 ## 8. Gerbang & risiko yang ditemukan
 
-1. **Formulir submisi (Google Form)** — butuh browser live; field persisnya
-   belum terpetakan. → Tugas parent agent (lihat §1).
+1. **Formulir submisi (Google Form)** — ✅ ditemukan + terpetakan 28 Nov 17:33: https://forms.gle/EoDNbxQ65dev1wFd9, 13 fields di `docs/FORM_MAPPING.md`. Satu isian belum ada: nama lengkap Mas.
 2. **M3 butuh OKB mainnet sungguhan** (kecil, tapi uang nyata) + tanda tangan
    wallet operasional. Sesuai aturan Mas: preview dulu, tunggu konfirmasi.
    **Tidak ada top-up yang dilakukan dalam tugas ini.**
