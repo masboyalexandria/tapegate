@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TapeGate — Verifiable Release Gate on X Layer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>TapeGate</h1>
+  <p>Escrow release logic anyone can re-run and verify — powered by a TapeOut circuit on X Layer.</p>
+</header>
+<main>
+  <section id="live">
+    <h2>Live TapeOut data (X Layer mainnet, read-only)</h2>
+    <p>Factory: <code id="factory">0x1f09daefa827f02cbb40967cc91b259763760761</code></p>
+    <p>Processors on chain: <strong id="cpu-count">loading…</strong> · Block: <span id="block">—</span></p>
+    <button id="refresh">Refresh</button>
+  </section>
+  <section id="anchor">
+    <h2>Attestation anchor (X Layer testnet, chain 1952)</h2>
+    <p>Anchor: <a id="anchor-link" href="#" target="_blank" rel="noopener"></a></p>
+    <p>Status: <strong id="anchor-status">loading…</strong></p>
+    <p class="note">The anchor logs a hash of every verification run (<code>attest()</code>) so any
+    release decision can be audited later. It deliberately holds no funds. The verifier above
+    runs the same 7-NAND-gate logic as the circuit; once the circuit is taped out on mainnet,
+    this page will also execute it on-chain and compare both results.</p>
+  </section>
+  <section id="gate">
+    <h2>Try the release gate</h2>
+    <label><input type="checkbox" id="in-delivery"> Delivery confirmed</label>
+    <label><input type="checkbox" id="in-deadline"> Deadline passed</label>
+    <label><input type="checkbox" id="in-dispute"> Dispute open</label>
+    <label><input type="checkbox" id="in-within" checked> Amount within limit</label>
+    <p>Release: <strong id="out-release">NO</strong></p>
+    <p class="note">This simulator mirrors the 7-NAND-gate circuit in <code>circuits/</code> exactly
+    (exhaustively tested, 16/16 input combinations). Once the circuit is taped out, this page will
+    also execute it on-chain — reading a circuit is free — and compare both results.</p>
+  </section>
+  <section>
+    <h2>Why pay for this?</h2>
+    <p>Free: verify any deal. Pro: anchored attestation + API for marketplaces and freelance platforms.</p>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

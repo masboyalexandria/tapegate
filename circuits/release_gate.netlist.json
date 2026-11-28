@@ -1,0 +1,53 @@
+{
+  "inputs": [
+    "delivery_confirmed",
+    "deadline_passed",
+    "dispute_open",
+    "amount_within_limit"
+  ],
+  "output": "release",
+  "gates": [
+    {
+      "out": "w_not_dispute",
+      "a": "dispute_open",
+      "b": "dispute_open",
+      "type": "NAND"
+    },
+    {
+      "out": "w_nand_dd",
+      "a": "delivery_confirmed",
+      "b": "deadline_passed",
+      "type": "NAND"
+    },
+    {
+      "out": "w_and_dd",
+      "a": "w_nand_dd",
+      "b": "w_nand_dd",
+      "type": "NAND"
+    },
+    {
+      "out": "w_nand_nw",
+      "a": "w_not_dispute",
+      "b": "amount_within_limit",
+      "type": "NAND"
+    },
+    {
+      "out": "w_and_nw",
+      "a": "w_nand_nw",
+      "b": "w_nand_nw",
+      "type": "NAND"
+    },
+    {
+      "out": "w_nand_all",
+      "a": "w_and_dd",
+      "b": "w_and_nw",
+      "type": "NAND"
+    },
+    {
+      "out": "release",
+      "a": "w_nand_all",
+      "b": "w_nand_all",
+      "type": "NAND"
+    }
+  ]
+}
