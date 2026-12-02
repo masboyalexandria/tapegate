@@ -1,5 +1,27 @@
 # PROGRESS — OKX Web3 Developer Challenge / X Layer TapeOut Accelerate
 
+## Current status (updated 2 Dec 2026)
+
+**SUBMITTED 28 Nov 2026** via the official submission form (confirmation
+received). Deadline: 7 Dec 2026, 23:59 UTC. Demo video:
+https://youtu.be/9qVzP7ejQrs
+
+- M2 testnet anchor DONE 28 Nov: `TapeGateAnchor` live on X Layer testnet
+  (chain 1952) at `0x1F0a5b061A9efFF3d27bCEfCe16E5F890b73f6A9`, deploy tx
+  `0xe34403cb1c4635a34338b6edbdee5e4ecce942c59e7b4bea5e9e729acaedc1cd`;
+  attestation #0 tx
+  `0x3b9eaab162fa8bb29ac0590344cae862189176abf9b5e4e2d57eb289b4f7d758`
+  (`release = true`); `attestationCount() = 1` (re-verified via RPC 2 Dec 2026).
+- Circuit: 7 NAND gates, exhaustive 16/16 tests pass.
+- Next milestone if shortlisted (prizes are milestone-based): mainnet
+  tape-out of the 7-gate netlist on an existing X Layer TapeOut processor,
+  then record processor + circuit ID in the anchor and README. No circuit
+  ID is claimed until it exists on-chain.
+- The build log below is the original 18 Nov 2026 record, kept for history;
+  statements like "not yet submitted" in it predate the 28 Nov submission.
+
+---
+
 Terakhir diperbarui: **18 Nov 2026, ~04:15 WITA** (cek halaman resmi: crawl 17 Nov 2026 20:06 UTC)
 Pemilik: Mas · Builder: masboyalexandria (solo) · Wallet koleksi (publik): `0xdcd738BCe2c3047D723527B98455AB731E5B7CA7`
 
