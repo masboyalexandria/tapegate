@@ -1,0 +1,18 @@
+{
+  "routeA_mint_tx": "0x699f49eb6e050bb62d9b4cb5137b3de488f67c50cf15b0af1c6f29094ce170f9",
+  "tapeout_tx": "0xd524a2f3d37ae71d21d02ada7896ab556f511160af01babcd0f599324612c184",
+  "circuit_id": "6",
+  "processor": "0x10af08dc3a03076d6e58054392c357ba22873c24",
+  "anchor": "0x2424639753f73b56781127522cf8b61f0905d03c",
+  "anchor_deploy_tx": "0xa8fa3d1a106fc63b356354c22461ea54abca66bd9cb6cdbcf2cccaecc81bf73f",
+  "setcircuit_tx": "0x028aa7409564d01ca44c6f3524bd2d0340413d5d7b3e3e460fa523c4f692f034",
+  "attest_tx": "0x26ae3fd05fe5fc05f2dfc9ab6ad9eb09290d6b86add7ad9e5149bd4ddc20acb1",
+  "return_tx": "0x53c49e0f364e99b67092cf9fbc4859bf3a36891f1204f4e99b97df86303f7e21",
+  "returned_wei": "22192834519050726",
+  "return_sweep_tx": "0xb3b0297d05e9b80b7e5a6c14bfc2cae45ad4799f3930721819fc0914867a45e6",
+  "returned_total_wei": "22192834519071726",
+  "tapeout_total_wei": "2048145480907274",
+  "ops_final_balance_wei": "0",
+  "mas_final_balance_wei": "22192834519071726",
+  "eval_verified": "16/16 (release only at input word 11)"
+}

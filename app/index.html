@@ -18,14 +18,25 @@
     <p>Processors on chain: <strong id="cpu-count">loading…</strong> · Block: <span id="block">—</span></p>
     <button id="refresh">Refresh</button>
   </section>
+  <section id="mainnet">
+    <h2>TapeGate circuit (X Layer mainnet, chain 196) — taped out 2 Dec 2026</h2>
+    <p>Circuit: <a id="circuit-link" href="#" target="_blank" rel="noopener"></a></p>
+    <p>Mainnet anchor: <a id="anchor-mainnet-link" href="#" target="_blank" rel="noopener"></a></p>
+    <p>Status: <strong id="mainnet-status">loading…</strong></p>
+    <p>On-chain eval: <strong id="eval-status">loading…</strong></p>
+    <p class="note">The release gate is circuit <strong>6</strong> on the TapeOut processor
+    <code>0x10af08dc3a03076d6e58054392c357ba22873c24</code>. Anyone can re-run it read-only for
+    free via <code>eval(6, input)</code>; this page does exactly that for all 16 inputs and
+    compares each result with the local simulator below. Full proof (tx hashes, costs):
+    <code>docs/DEPLOYMENT.md</code> in the repo.</p>
+  </section>
   <section id="anchor">
     <h2>Attestation anchor (X Layer testnet, chain 1952)</h2>
     <p>Anchor: <a id="anchor-link" href="#" target="_blank" rel="noopener"></a></p>
     <p>Status: <strong id="anchor-status">loading…</strong></p>
-    <p class="note">The anchor logs a hash of every verification run (<code>attest()</code>) so any
-    release decision can be audited later. It deliberately holds no funds. The verifier above
-    runs the same 7-NAND-gate logic as the circuit; once the circuit is taped out on mainnet,
-    this page will also execute it on-chain and compare both results.</p>
+    <p class="note">The testnet anchor (Milestone 2) logs a hash of every verification run
+    (<code>attest()</code>) so any release decision can be audited later. It deliberately holds
+    no funds. The production anchor is the mainnet one above.</p>
   </section>
   <section id="gate">
     <h2>Try the release gate</h2>
@@ -33,10 +44,11 @@
     <label><input type="checkbox" id="in-deadline"> Deadline passed</label>
     <label><input type="checkbox" id="in-dispute"> Dispute open</label>
     <label><input type="checkbox" id="in-within" checked> Amount within limit</label>
-    <p>Release: <strong id="out-release">NO</strong></p>
+    <p>Release (simulator): <strong id="out-release">NO</strong></p>
+    <p>Release (on-chain): <strong id="out-onchain">loading on-chain eval…</strong></p>
     <p class="note">This simulator mirrors the 7-NAND-gate circuit in <code>circuits/</code> exactly
-    (exhaustively tested, 16/16 input combinations). Once the circuit is taped out, this page will
-    also execute it on-chain — reading a circuit is free — and compare both results.</p>
+    (exhaustively tested, 16/16 input combinations), and the line above shows the same input
+    executed by the real mainnet circuit — reading a circuit is free.</p>
   </section>
   <section>
     <h2>Why pay for this?</h2>

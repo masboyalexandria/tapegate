@@ -13,10 +13,13 @@ https://youtu.be/9qVzP7ejQrs
   `0x3b9eaab162fa8bb29ac0590344cae862189176abf9b5e4e2d57eb289b4f7d758`
   (`release = true`); `attestationCount() = 1` (re-verified via RPC 2 Dec 2026).
 - Circuit: 7 NAND gates, exhaustive 16/16 tests pass.
-- Next milestone if shortlisted (prizes are milestone-based): mainnet
-  tape-out of the 7-gate netlist on an existing X Layer TapeOut processor,
-  then record processor + circuit ID in the anchor and README. No circuit
-  ID is claimed until it exists on-chain.
+- **M3 mainnet tape-out DONE 2 Dec 2026 ~22:41 WITA (Rute A):** circuit **6**
+  on processor `0x10af08dc3a03076d6e58054392c357ba22873c24`, mainnet anchor
+  `0x2424639753f73b56781127522cf8b61f0905d03c`, tape-out tx
+  `0xd524a2f3d37ae71d21d02ada7896ab556f511160af01babcd0f599324612c184`;
+  eval 16/16 verified independently; total 0.002048145480907274 OKB, leftover
+  0.022192834519071726 OKB returned to the builder wallet (ops wallet = 0).
+  Details: §6c below + `docs/DEPLOYMENT.md`.
 - The build log below is the original 18 Nov 2026 record, kept for history;
   statements like "not yet submitted" in it predate the 28 Nov submission.
 
@@ -210,13 +213,46 @@ Di `~/workspace/okx-xlayer/`:
       `attestations(0)` (release=true).** Record appended in `docs/DEPLOYMENT.md`.
 - [x] Uang dibelanjakan: **0** · Gas dipakai: **0** (dry run lokal saja)
 
+## 6c. Update 2 Des 2026 — Milestone 3 (tape-out mainnet, Rute A)
+
+- [x] Preview fork mainnet (`docs/M3-PREVIEW.md`): encoding TAP-02 terbukti
+      terhadap netlist on-chain ViperX + evaluator referensi (65.536 input);
+      kedua rute dieksekusi penuh di fork; Rute A total 0,002048 OKB.
+- [x] Mas menyetujui Rute A 2 Des 22:26 WITA dan mendanai wallet operasional
+      0,02424182 OKB di X Layer mainnet (chain 196).
+- [x] Eksekusi `scripts/tapeout-mainnet.sh --route A` (run pertama berhenti
+      sebelum transaksi apa pun terkirim karena format output `cast` baru
+      menganotasi angka `[1e13]` — terverifikasi nonce 0/saldo utuh, parser
+      diperbaiki, lalu dijalankan ulang): mint tx
+      `0x699f49eb6e050bb62d9b4cb5137b3de488f67c50cf15b0af1c6f29094ce170f9`,
+      tapeout tx `0xd524a2f3d37ae71d21d02ada7896ab556f511160af01babcd0f599324612c184`
+      → **circuit ID 6** di processor `0x10af08dc3a03076d6e58054392c357ba22873c24`,
+      anchor `0x2424639753f73b56781127522cf8b61f0905d03c` (deploy
+      `0xa8fa3d1a106fc63b356354c22461ea54abca66bd9cb6cdbcf2cccaecc81bf73f`,
+      setCircuit `0x028aa7409564d01ca44c6f3524bd2d0340413d5d7b3e3e460fa523c4f692f034`,
+      attest `0x26ae3fd05fe5fc05f2dfc9ab6ad9eb09290d6b86add7ad9e5149bd4ddc20acb1`).
+- [x] Verifikasi independen via JSON-RPC: `ownerOf(6)` = wallet operasional,
+      `circuitInfo(6) = (4, 1, 0, 7)`, netlist identik, **eval 16/16** (release
+      hanya word 11), anchor owner/factory/processor/circuitId/circuitSet/
+      attestationCount=1 semua benar.
+- [x] Biaya tape-out persis **0,002048145480907274 OKB** (di bawah cap
+      0,0021); sisa **0,022192834519071726 OKB** dikembalikan ke wallet utama
+      Mas (tx `0x53c49e0f364e99b67092cf9fbc4859bf3a36891f1204f4e99b97df86303f7e21`
+      + sweep `0xb3b0297d05e9b80b7e5a6c14bfc2cae45ad4799f3930721819fc0914867a45e6`);
+      wallet operasional berakhir tepat 0.
+- [x] Bukti publik diperbarui: README (processor + circuit ID + anchor +
+      tautan OKLink + hasil eval + perintah verifikasi RPC), `docs/DEPLOYMENT.md`
+      (tabel tx + rekonsiliasi biaya), verifier `app/` membaca anchor + circuit
+      mainnet dan membandingkan eval on-chain 16/16 dengan simulator secara
+      live (teruji di Node terhadap RPC mainnet).
+
 ## 7. Milestone menuju 7 Des 2026
 
 | # | Kapan | Isi | Gerbang |
 |---|-------|-----|---------|
 | M1 | 18–22 Nov | Scaffold + circuit + simulator + app baca-live | ✅ selesai 18 Nov (inti) |
 | M2 | 23–29 Nov | Kompilasi `TapeGateAnchor`, deploy ke **X Layer testnet (1952)** pakai OKB faucet gratis; uji end-to-end | **✅ DONE 28 Nov ~16:56: anchor `0x1F0a5b061A9efFF3d27bCEfCe16E5F890b73f6A9`, tx `0xe34403cb…dc1cd` (block 47397343); owner + factory verified on-chain; verifier wired live.** |
-| M3 | 30 Nov–3 Des | **Tape-out circuit di mainnet** pada processor yang sudah ada (estimasi total ≈0,01–0,02 OKB: transistor 7 gate + fee + gas) → dapat processor address + circuit ID untuk submisi | **STOP — butuh persetujuan Mas + preview transaksi + wallet operasional ber-OKB. Jangan jalan otomatis.** |
+| M3 | 30 Nov–3 Des | **Tape-out circuit di mainnet** pada processor yang sudah ada → dapat processor address + circuit ID untuk submisi | **✅ DONE 2 Des 2026 ~22:41 WITA (Rute A, disetujui Mas 22:26 setelah preview fork): processor `0x10af08dc3a03076d6e58054392c357ba22873c24`, circuit ID 6, anchor mainnet `0x2424639753f73b56781127522cf8b61f0905d03c`, tapeout tx `0xd524a2f3d37ae71d21d02ada7896ab556f511160af01babcd0f599324612c184`; eval 16/16 terverifikasi independen; total 0,002048145480907274 OKB; sisa 0,022192834519071726 OKB dikembalikan ke wallet utama Mas, wallet operasional berakhir 0. Detail: `docs/DEPLOYMENT.md` + `docs/M3-PREVIEW.md`.** |
 | M4 | 4–6 Des | Rekam demo ≤3 menit, buat repo GitHub publik (masboyalexandria), finalisasi teks submisi | **✅ DONE 28 Nov ~17:33: repo publik https://github.com/masboyalexandria/tapegate (commit 3fe51b7), video silent 2:16 https://youtu.be/9qVzP7ejQrs (unlisted, verified live), logo 256×256 `tapegate-logo-256.png`, form resmi ditemukan https://forms.gle/EoDNbxQ65dev1wFd9 (13 fields, terpetakan di docs/FORM_MAPPING.md). Tersisa: nama lengkap Mas + persetujuan teks final.** |
 | M5 | 7 Des ≤23:59 UTC | Submit via formulir resmi | **✅ SUBMITTED 28 Nov ~17:40 WITA: Google Form "OKX X Layer TapeOut Accelerate: Tapeout Registration" (https://forms.gle/EoDNbxQ65dev1wFd9) — confirmation "Jawaban Anda telah direkam." (formResponse URL on file). Full Name: Reisya Nur Huda. No mainnet circuit/processor claimed.** ⚠️ Deadline konflik: halaman OKX bilang 8 Des, form bilang 7 Des 23:59 UTC — sudah submit jauh sebelum keduanya. |
 

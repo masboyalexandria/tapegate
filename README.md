@@ -6,7 +6,7 @@
 
 ▶ **Demo video:** https://youtu.be/9qVzP7ejQrs
 **Entry:** OKX Web3 Developer Challenge — X Layer TapeOut Accelerate (100,000 USDT pool)
-**Status:** Submitted 28 Nov 2026 via the official submission form · Deadline 7 Dec 2026, 23:59 UTC
+**Status:** Submitted 28 Nov 2026 via the official submission form · **Mainnet tape-out DONE 2 Dec 2026** (circuit 6, see proof below) · Deadline 7 Dec 2026, 23:59 UTC
 **Builder:** masboyalexandria (solo) · Telegram: @ramone_01
 **Payout wallet (self-custodial):** `0xdcd738BCe2c3047D723527B98455AB731E5B7CA7`
 
@@ -16,9 +16,12 @@
 |---|---|
 | Release logic is a 7-NAND-gate TapeOut circuit | `circuits/release_gate.v` + `circuits/netlist.py`, netlist exported to `circuits/release_gate.netlist.json` |
 | Circuit is correct on **every** input | Exhaustive test: **16/16** input combinations pass (`python3 circuits/netlist.py`) |
+| Circuit is **taped out on X Layer mainnet** (chain 196) | Processor `0x10af08dc3a03076d6e58054392c357ba22873c24`, **circuit ID 6**, tape-out tx `0xd524a2f3d37ae71d21d02ada7896ab556f511160af01babcd0f599324612c184` |
+| On-chain `eval` agrees on **every** input | `eval(6, x)` = release only at word 11 — **16/16** verified via public RPC (commands below) |
+| Mainnet anchor records the canonical circuit + a real attestation | `TapeGateAnchor` at `0x2424639753f73b56781127522cf8b61f0905d03c` (`circuitSet = true`, `attestationCount = 1`) |
 | Attestation anchor is live on X Layer testnet (chain 1952) | `TapeGateAnchor` at `0x1F0a5b061A9efFF3d27bCEfCe16E5F890b73f6A9` |
 | A real verification run is anchored on-chain | Attestation #0, `release = true`, tx `0x3b9eaab162fa8bb29ac0590344cae862189176abf9b5e4e2d57eb289b4f7d758` |
-| Web verifier reads live X Layer data | `app/` reads the TapeOut factory on mainnet + anchor status on testnet, no wallet needed |
+| Web verifier reads live X Layer data | `app/` reads the TapeOut factory + circuit 6 eval + anchors on mainnet/testnet, no wallet needed |
 
 ## The problem
 
@@ -91,7 +94,7 @@ deal inputs (4 bits)
 │ Verilog + 7-NAND netlist    │◄────│ live factory read (mainnet)  │
 │ exhaustive 16/16 tests      │     │ anchor status (testnet)      │
 └─────────────────────────────┘     │ interactive gate simulator   │
-      │ tape-out (Milestone 3)      └──────────────┬───────────────┘
+      │ tape-out DONE 2 Dec 2026    └──────────────┬───────────────┘
       ▼                                            │ attest()
 ┌─────────────────────────────┐                    ▼
 │ TapeOut processor, X Layer  │     ┌──────────────────────────────┐
@@ -111,8 +114,10 @@ A dependency-free static page (no build step, no wallet, no backend) that:
 3. Lets anyone toggle the 4 inputs and watch the 7-gate logic decide —
    the simulator mirrors `circuits/netlist.py` exactly.
 
-Once the circuit is taped out on mainnet, the same page will also execute the
-circuit on-chain and compare the on-chain result with the local simulation.
+The circuit is taped out on mainnet (2 Dec 2026), and the same page executes
+it on-chain: it reads the mainnet anchor + circuit 6 status and runs
+`eval(6, x)` for all 16 inputs, comparing each on-chain result with the local
+simulation live (16/16 match; release only at input word 11).
 
 ### The attestation anchor (`contracts/TapeGateAnchor.sol`)
 
@@ -124,6 +129,36 @@ V1 deliberately **holds no funds**. It anchors two things on X Layer:
    release decision, and anyone can re-run the gates and dispute a bad
    attestation. Fund-holding escrow is a post-hackathon step and must be
    audited before use; we do not pretend otherwise.
+
+## On-chain proof (X Layer mainnet, chain 196) — processor + circuit ID
+
+Taped out 2 Dec 2026 (route A: existing processor, fork-verified preview in
+`docs/M3-PREVIEW.md`; full tx list + exact costs in `docs/DEPLOYMENT.md`).
+Verified live via public RPC, independent of the execution script:
+
+| Item | Value |
+|---|---|
+| **Processor contract address** | `0x10af08dc3a03076d6e58054392c357ba22873c24` ("Tapeout", factory index 12) — https://www.oklink.com/xlayer/address/0x10af08dc3a03076d6e58054392c357ba22873c24 |
+| **Circuit ID** | **6** — `circuitInfo(6) = (4, 1, 0, 7)`, `ownerOf(6)` = `0x723C179BF1359e484ACf6E624837673cBa37F247` (builder ops wallet), `netlist(6)` byte-identical to `circuits/release_gate.tapeout.json` |
+| Tape-out tx | `0xd524a2f3d37ae71d21d02ada7896ab556f511160af01babcd0f599324612c184` — https://www.oklink.com/xlayer/tx/0xd524a2f3d37ae71d21d02ada7896ab556f511160af01babcd0f599324612c184 |
+| Mainnet `TapeGateAnchor` | `0x2424639753f73b56781127522cf8b61f0905d03c` — https://www.oklink.com/xlayer/address/0x2424639753f73b56781127522cf8b61f0905d03c |
+| Anchor wiring | `owner()` = ops wallet · `tapeoutFactory()` = `0x1f09daefa827f02cbb40967cc91b259763760761` · `processor()` = processor above · `circuitId()` = 6 · `circuitSet()` = true · `attestationCount()` = 1 |
+| **Eval result (16/16)** | `eval(6, x)` returns `01` **only at input word 11** (`delivery=1, deadline=1, dispute=0, within=1`; packing bit0=delivery, bit1=deadline, bit2=dispute, bit3=within) and `00` for the other 15 words |
+| Tape-out cost | 0.002048145480907274 OKB total (mint + fee + gas); leftover returned to the builder wallet, ops wallet ends at 0 |
+
+Verify without trusting this README — public RPC, no key needed:
+
+```bash
+# eval(6, word 11) -> bytes 0x01 (release); word 10 -> 0x00 (dispute bit flips it off)
+curl -s -X POST https://rpc.xlayer.tech -H 'Content-Type: application/json' \
+  -d '{"jsonrpc":"2.0","method":"eth_call","params":[{"to":"0x10af08dc3a03076d6e58054392c357ba22873c24","data":"0x934d06ea0000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000010b00000000000000000000000000000000000000000000000000000000000000"},"latest"],"id":1}'
+
+# anchor circuitId() -> 6
+curl -s -X POST https://rpc.xlayer.tech -H 'Content-Type: application/json' \
+  -d '{"jsonrpc":"2.0","method":"eth_call","params":[{"to":"0x2424639753f73b56781127522cf8b61f0905d03c","data":"0x030c9d5c"},"latest"],"id":2}'
+```
+
+(With Foundry: `cast call 0x10af08dc3a03076d6e58054392c357ba22873c24 "eval(uint256,bytes)(bytes)" 6 0x0b --rpc-url https://rpc.xlayer.tech` → `0x01`.)
 
 ## On-chain proof (X Layer testnet, chain 1952)
 
@@ -183,13 +218,15 @@ stated plainly:
 
 **Milestone path (prizes are milestone-based; this is the honest sequence):**
 
-1. **Mainnet tape-out:** tape the 7-gate netlist out on an existing X Layer
-   TapeOut processor (the FAQ allows reusing existing processors; designing
-   one from scratch is not required), then record the processor address +
-   circuit ID in the anchor via `setCircuit` and in this README. We claim no
-   circuit ID until it exists on-chain.
-2. **On-chain execution in the verifier:** the web app executes the taped-out
-   circuit read-only and compares it against the local simulation, live.
+1. **Mainnet tape-out — DONE 2 Dec 2026:** the 7-gate netlist is taped out on
+   an existing X Layer TapeOut processor (the FAQ allows reusing existing
+   processors; designing one from scratch is not required) — processor
+   `0x10af08dc3a03076d6e58054392c357ba22873c24`, circuit ID **6** — and the
+   processor address + circuit ID are recorded in the mainnet anchor via
+   `setCircuit` and in this README (proof above).
+2. **On-chain execution in the verifier — DONE:** the web app executes the
+   taped-out circuit read-only (`eval(6, x)`, all 16 inputs) and compares it
+   against the local simulation, live.
 3. **Marketplace integration:** anchored attestations as a paid API for P2P /
    freelance platforms (below); DeWEB hosting of the static verifier as a
    stretch goal.
@@ -229,7 +266,8 @@ official FAQ.
 | RPC | `https://rpc.xlayer.tech` (alt: `https://tapeout.net/rpc-xlayer`) | `https://testrpc.xlayer.tech` |
 | Gas token | OKB | OKB (faucet: 0.2 OKB/day, official X Layer faucet) |
 | TapeOut factory | `0x1f09daefa827f02cbb40967cc91b259763760761` | n/a (TapeOut is mainnet) |
-| TapeGateAnchor | Milestone 3 (mainnet tape-out) | `0x1F0a5b061A9efFF3d27bCEfCe16E5F890b73f6A9` |
+| TapeGate circuit | Processor `0x10af08dc3a03076d6e58054392c357ba22873c24`, circuit **6** | n/a (TapeOut is mainnet) |
+| TapeGateAnchor | `0x2424639753f73b56781127522cf8b61f0905d03c` | `0x1F0a5b061A9efFF3d27bCEfCe16E5F890b73f6A9` |
 
 ## Repo layout
 

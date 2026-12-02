@@ -122,3 +122,57 @@ Last updated: **28 Nov 2026 ~17:05 WITA**.
 - `attestationCount()` → 1; `attestations(0)` reads back the exact same
   dealId, inputsHash, release=true, timestamp and reporter.
 - Tx explorer: https://www.oklink.com/xlayer-test/tx/0x3b9eaab162fa8bb29ac0590344cae862189176abf9b5e4e2d57eb289b4f7d758
+
+## Mainnet tape-out (M3, route A) — 2026-12-02T14:41:44Z
+
+- Network: X Layer mainnet, chain 196, RPC https://rpc.xlayer.tech
+- Processor: `0x10af08dc3a03076d6e58054392c357ba22873c24` ("Tapeout", factory
+  index 12) — https://www.oklink.com/xlayer/address/0x10af08dc3a03076d6e58054392c357ba22873c24
+- Circuit ID: **6** (7 NAND, 4 in / 1 out; `circuitInfo(6) = (4, 1, 0, 7)`;
+  `ownerOf(6)` = ops wallet `0x723C179BF1359e484ACf6E624837673cBa37F247`;
+  `netlist(6)` byte-identical to `circuits/release_gate.tapeout.json`)
+- Anchor: `0x2424639753f73b56781127522cf8b61f0905d03c` — https://www.oklink.com/xlayer/address/0x2424639753f73b56781127522cf8b61f0905d03c
+  (owner = ops wallet; tapeoutFactory =
+  `0x1f09daefa827f02cbb40967cc91b259763760761`; processor + circuitId wired via
+  `setCircuit`; `circuitSet = true`; `attestationCount = 1`)
+- State file: docs/M3-EXECUTION-STATE.json (tx hashes + returned amounts);
+  preview: docs/M3-PREVIEW.md; execution script: scripts/tapeout-mainnet.sh
+
+### Transactions (all status 1, gas price 20,000,001 wei)
+
+| Step | Tx | Gas used | Value (wei) |
+|---|---|---|---|
+| mint 7 NAND | `0x699f49eb6e050bb62d9b4cb5137b3de488f67c50cf15b0af1c6f29094ce170f9` | 86,399 | 730,000,000,000,000 |
+| tapeout → circuit 6 | `0xd524a2f3d37ae71d21d02ada7896ab556f511160af01babcd0f599324612c184` | 238,807 | 1,300,000,000,000,000 |
+| deploy TapeGateAnchor | `0xa8fa3d1a106fc63b356354c22461ea54abca66bd9cb6cdbcf2cccaecc81bf73f` | 376,611 | 0 |
+| setCircuit(processor, 6) | `0x028aa7409564d01ca44c6f3524bd2d0340413d5d7b3e3e460fa523c4f692f034` | 91,990 | 0 |
+| attest (release=true) | `0x26ae3fd05fe5fc05f2dfc9ab6ad9eb09290d6b86add7ad9e5149bd4ddc20acb1` | 113,467 | 0 |
+| return leftover to builder wallet | `0x53c49e0f364e99b67092cf9fbc4859bf3a36891f1204f4e99b97df86303f7e21` | 21,000 | 22,192,834,519,050,726 |
+| final dust sweep (ops → 0) | `0xb3b0297d05e9b80b7e5a6c14bfc2cae45ad4799f3930721819fc0914867a45e6` | 21,000 | 21,000 |
+
+Explorer: https://www.oklink.com/xlayer/tx/<tx-hash> for each row.
+
+### Costs (exact, reconciled to the wei)
+
+- Tape-out total (mint value + tapeout fee + gas of the 5 tape-out steps):
+  **2,048,145,480,907,274 wei = 0.002048145480907274 OKB** — matches the
+  fork-verified preview (0.002048 OKB) and stays under the 0.0021 OKB cap.
+- Funded: 24,241,820,000,000,000 wei (0.02424182 OKB). Returned to builder
+  wallet `0xdcd738BCe2c3047D723527B98455AB731E5B7CA7`:
+  22,192,834,519,071,726 wei (0.022192834519071726 OKB) across the two return
+  txs; return gas 840,000,021,000 wei total. Ops wallet final balance: **0**.
+
+### Independent verification (read back via JSON-RPC, not script output)
+
+- `ownerOf(6)` = ops wallet; `circuitInfo(6) = (4, 1, 0, 7)`;
+  `netlist(6)` = `0x00000004000004000000020000030000000700000700000006000005000000090000090000000800000a0000000b00000b`
+- `eval(6, x)` for x = 0..15: `01` only at x = 11, `00` elsewhere (**16/16**;
+  input packing bit0=delivery, bit1=deadline, bit2=dispute, bit3=within)
+- Anchor: `owner()` = ops wallet, `tapeoutFactory()` =
+  `0x1f09daefa827f02cbb40967cc91b259763760761`, `processor()` =
+  `0x10af08dc3a03076d6e58054392c357ba22873c24`, `circuitId()` = 6,
+  `circuitSet()` = true, `attestationCount()` = 1;
+  `attestations(0)` = (dealId `0x784fb737…c18b1`, inputsHash `0x2d69b745…55f68`,
+  release = true, reporter = ops wallet)
+- Web verifier (`app/`) re-runs the same reads live: mainnet anchor + circuit
+  status and the 16/16 eval-vs-simulator comparison render in the browser.
